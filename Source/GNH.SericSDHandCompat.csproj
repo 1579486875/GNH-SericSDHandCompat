@@ -12,41 +12,46 @@
     <RootNamespace>GNH.SericSDHandCompat</RootNamespace>
     <SpecificVersion>false</SpecificVersion>
     <NoWarn>CS1701;CS1702;MSB3277</NoWarn>
+    <!-- 公开仓库不携带第三方 DLL；克隆者可用 -p:GameDir=... -p:RefDir=... 覆盖本机默认路径。 -->
+    <GameDir Condition="'$(GameDir)' == ''">D:\steam\steamapps\common\RimWorld</GameDir>
+    <RefDir Condition="'$(RefDir)' == ''">E:\TAML\modfix\GNH-LocalFixes\引用</RefDir>
+    <SdCoreDir Condition="'$(SdCoreDir)' == ''">$(GameDir)\Mods\[OWL] 羞耻与欲望：核心\1.7\Assemblies</SdCoreDir>
+    <SdExposureDir Condition="'$(SdExposureDir)' == ''">$(GameDir)\Mods\[OWL] 羞耻与欲望：暴露\1.7\Assemblies</SdExposureDir>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="Assembly-CSharp">
-      <HintPath>D:\steam\steamapps\common\RimWorld\Assembly-CSharp.dll</HintPath>
+      <HintPath>$(GameDir)\Assembly-CSharp.dll</HintPath>
       <Private>false</Private>
       <SpecificVersion>false</SpecificVersion>
     </Reference>
     <Reference Include="0Harmony">
-      <HintPath>E:\TAML\modfix\GNH-LocalFixes\引用\0Harmony.dll</HintPath>
+      <HintPath>$(RefDir)\0Harmony.dll</HintPath>
       <Private>false</Private>
       <SpecificVersion>false</SpecificVersion>
     </Reference>
     <Reference Include="UnityEngine.CoreModule">
-      <HintPath>E:\TAML\modfix\GNH-LocalFixes\引用\UnityEngine.CoreModule.dll</HintPath>
+      <HintPath>$(RefDir)\UnityEngine.CoreModule.dll</HintPath>
       <Private>false</Private>
       <SpecificVersion>false</SpecificVersion>
     </Reference>
     <Reference Include="UnityEngine">
-      <HintPath>E:\TAML\modfix\GNH-LocalFixes\引用\UnityEngine.dll</HintPath>
+      <HintPath>$(RefDir)\UnityEngine.dll</HintPath>
       <Private>false</Private>
       <SpecificVersion>false</SpecificVersion>
     </Reference>
     <Reference Include="RJW">
-      <HintPath>E:\TAML\modfix\GNH-LocalFixes\引用\RJW.dll</HintPath>
+      <HintPath>$(RefDir)\RJW.dll</HintPath>
       <Private>false</Private>
       <SpecificVersion>false</SpecificVersion>
     </Reference>
     <!-- 只读取羞耻与欲望公开的手部坐标表/设置/Hediff阈值，不修改对方程序集。 -->
     <Reference Include="ShameAndDesire.Core">
-      <HintPath>D:\steam\steamapps\common\RimWorld\Mods\[OWL] 羞耻与欲望：核心\1.7\Assemblies\ShameAndDesire.Core.dll</HintPath>
+      <HintPath>$(SdCoreDir)\ShameAndDesire.Core.dll</HintPath>
       <Private>false</Private>
       <SpecificVersion>false</SpecificVersion>
     </Reference>
     <Reference Include="ShameAndDesire.Exposure">
-      <HintPath>D:\steam\steamapps\common\RimWorld\Mods\[OWL] 羞耻与欲望：暴露\1.7\Assemblies\ShameAndDesire.Exposure.dll</HintPath>
+      <HintPath>$(SdExposureDir)\ShameAndDesire.Exposure.dll</HintPath>
       <Private>false</Private>
       <SpecificVersion>false</SpecificVersion>
     </Reference>

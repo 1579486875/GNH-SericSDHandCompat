@@ -4,6 +4,8 @@
 - **packageId**：`gnh.cn.cys.seric.sd.handcompat`
 - **版本**：1.2.0（仅 RimWorld 1.7 / .NET 10，不伪造 1.6；最终 DLL 12,800 B，SHA-256 `97FD3EA1D9C363AFC44524F1A4542ECD5CF01390D7132B8414C31A2FB3656B8D`）
 - **作者**：大赢经直插白皮赢道（AI 辅助编写：DeepSeek 汐蓝）
+- **仓库**：[GitHub](https://github.com/1579486875/GNH-SericSDHandCompat) · [GitGud 镜像](https://gitgud.io/1579486875/GNH-SericSDHandCompat) · [GitLab 镜像](https://gitlab.com/gnh-cn-group/GNH-SericSDHandCompat)
+- **许可证**：[MIT](LICENSE)
 
 ## 解决什么
 
@@ -12,7 +14,13 @@
 - Seric 又会为同一个殖民者绘制自己的圆手贴图（正面 2 只）；
 - 两套叠加于是出现 3 只手或 4 只手。
 
-## 本兼容补丁怎么做（v1.1 动画接管版）
+## 安装
+
+1. 保持上游 Harmony、Seric、羞耻与欲望：核心／暴露及 RimJobWorld 已启用。
+2. 将仓库（或发行包）放到 RimWorld Mods\GNH-SericSDHandCompat，在模组列表启用本补丁并排在上述依赖之后。
+3. 本模组只声明 RimWorld 1.7（.NET 10）；1.6 请勿强行启用。
+
+## 本兼容补丁怎么做（v1.2.0 动画接管版）
 
 1. **从来源侧抑制重复层**：`PawnRenderNodeWorker_CoverHand.CanDrawNow` 前缀在「S&D 遮挡手激活（showHands、体模检测、SD_CoverBody 档位）」且「Seric 本帧场景可画手（Seric 自己的 HandPass.OnMap、非肖像/雕像/缓存/死亡/游泳等 flags）」时返回 false，让 S&D 静态手节点不进入渲染队列。它在 PreDraw 阶段调用早于 Seric 的 Begin，所以采用独立判定，不依赖同帧标记。
 2. **Seric 的手本体接管**：Harmony 后缀 `SericRimWorld.HandPass.Begin` 标记接管档位；前缀 `HandPass.Finish` 在原 Finish 绘制前临时改写 Seric 正常每帧重建的 `positions/axes/present/anchors/flipped/SideView`：
@@ -33,9 +41,20 @@
 ## 构建与部署
 
 - 源码：`Source/SericSDHandCompat.cs`；工程：`Source/GNH.SericSDHandCompat.csproj`；输出：`Assemblies/GNH.SericSDHandCompat.dll`。
-- 引用：Assembly-CSharp、0Harmony、UnityEngine.CoreModule/UnityEngine、ShameAndDesire.Core、ShameAndDesire.Exposure、RJW（全部 `Private=false`，不随包分发第三方）。
-- 构建命令：`dotnet build Source\GNH.SericSDHandCompat.csproj -c Release`（需 .NET 10 SDK）；实际部署到 `Mods\GNH-SericSDHandCompat` 并在 `ModsConfig.xml` 启用。
+- 引用：Assembly-CSharp、0Harmony、UnityEngine.CoreModule/UnityEngine、ShameAndDesire.Core、ShameAndDesire.Exposure、RJW（全部 Private=false，不随仓库分发第三方）。
+- 构建命令（需 .NET 10 SDK；本机默认路径可直接构建）：
+
+`powershell
+dotnet build Source\GNH.SericSDHandCompat.csproj -c Release
+# 其它机器：覆盖第三方引用目录，勿把第三方 DLL 提交进仓库
+dotnet build Source\GNH.SericSDHandCompat.csproj -c Release -p:GameDir=<RimWorld目录> -p:RefDir=<含0Harmony/UnityEngine/RJW.dll的目录>
+`
+
+- 实际部署到 Mods\GNH-SericSDHandCompat 并在 ModsConfig.xml 启用。
 
 ## 验证记录
 
-见 `E:\TAML\巡检产出\审查报告\丝线手部兼容补丁报告_20261217.md` 与日志 `E:\TAML\巡检产出\日志与截图\丝线手部兼容-最终验证-Player.log`。
+- 2026-12-17 构建 0 警告 0 错误；交付 DLL 12,800 B，SHA-256 97FD3EA1D9C363AFC44524F1A4542ECD5CF01390D7132B8414C31A2FB3656B8D，仓库与部署哈希一致。
+- 新版 Seric 环境实机安装并真实触发接管；主人逐向实拍验收：正面、侧面正常；背身胸口无手，只在下体外露小截指尖。
+- 普通模式长跑跨越 2026-12-17 21:42:52 至 2026-12-18 07:08:25；涉及本模组的 ERROR 为 0。
+- 机制与让路边界见 [兼容与自动让路说明](docs/兼容与自动让路说明.md)，版本变化见 [CHANGELOG](CHANGELOG.md)。

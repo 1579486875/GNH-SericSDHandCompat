@@ -1,0 +1,11 @@
+# 本机 core.autocrlf=true。保留工作区原始换行，确保「仓库字节」与部署 DLL 的 SHA-256 可核对。
+* -text
+
+# 已编译交付件与二进制资源不做换行转换
+*.dll binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.wav binary
+*.ogg binary
