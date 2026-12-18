@@ -1,0 +1,23 @@
+# 编译中间产物（源码构建时自动重建，不入库）
+Source/bin/
+Source/obj/
+bin/
+obj/
+*.pdb
+*.user
+*.suo
+*.log
+.vs/
+.idea/
+
+# 临时与缓存
+__pycache__/
+*.pyc
+_scratch/
+临时-*/
+
+# 编辑器备份与临时文件
+*.bak
+*.bak-*
+*.tmp
+*~

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>丝线动画 × 羞耻与欲望：手部遮挡兼容</name>
+  <author>大赢经直插白皮赢道</author>
+  <packageId>gnh.cn.cys.seric.sd.handcompat</packageId>
+  <modVersion>1.2.0</modVersion>
+  <supportedVersions><li>1.7</li></supportedVersions>
+  <description><![CDATA[
+【丝线动画 × 羞耻与欲望：手部遮挡兼容（仅 1.7）】
+解决问题：同时启用丝线动画前置库 Seric for RimWorld 与「羞耻与欲望：暴露」的“人物遮挡暴露隐私部位”手部绘制时，两个模组会各自画手——暴露模组画 1～2 只遮挡手，Seric 又额外画 1～2 只带动画的圆手，于是出现 3 只手甚至 4 只手。
+
+本补丁做什么：
+1. 当「羞耻与欲望：暴露」的遮挡手条件成立（设置开启、showHands 开启、人物存在 SD_CoverBody 且严重度为单手/双手遮挡档位）时，暂停暴露模组原本的静态 HandCircle 手节点绘制；
+2. 由 Seric 自己的手部骨架、圆手贴图和皮肤着色接管遮挡：读取暴露模组为体型/朝向/胸部大小维护的 HandOffsets 坐标，把 Seric 的手放到下体或胸口遮挡位置；
+3. 在遮挡期间实时叠加与呼吸同频的覆护摆动：下体手缓慢左右摩挲、胸口手轻覆呼吸起伏，双手档双手错开频率，不再是两张静止圆手或三四只手叠在一起；
+   背身（朝北）时不显示胸口手；下体手放在身体后层并向下体剪影外下缘偏移约0.055格，只从剪影边缘露出少量指尖并轻缓摆动，不会整只圆手压在背上；
+4. 不修改两个模组的任何原始文件，不改变遮挡逻辑、数值、Hediff、动画骨架或设置项。关闭遮挡/关闭手部显示后 Seric 手部动画自动恢复。
+
+让路与边界：
+- 优先保证不出现 3/4 手：当 S&D 遮挡档位激活且 Seric 处于常规近景绘制场景时由 Seric 动画接管；远景、肖像、躺床、非站立/爬行、婴幼儿等情况不抑制 S&D 原静态手。受限情形：整体骨骼动画（MotionAccess 非本地）或人物实际缺手时无法廉价判定，可能短暂改由 S&D 原逻辑处理/不显示；如遇异常会自动退回两模组原渲染。
+- 同时存在 SericRimWorld.HandPass 与 ShameAndDesire.Exposure 的运行类型时安装；任一缺失安静跳过；字段签名或运行异常时自动退回两模组原始渲染，只在日志说明一次。
+- 只声明 1.7（两个目标模组均只支持 1.7）。
+- 本补丁需要 Harmony、丝线动画前置库与「羞耻与欲望：核心」「羞耻与欲望：暴露」。
+  ]]></description>
+  <modDependencies>
+    <li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName></li>
+    <li><packageId>chezhou.seric.rimworld</packageId><displayName>丝线动画前置库 · Seric for RimWorld</displayName></li>
+    <li><packageId>eagleowl.sd.core</packageId><displayName>羞耻与欲望：核心</displayName></li>
+    <li><packageId>eagleowl.sd.exposure</packageId><displayName>羞耻与欲望：暴露</displayName></li>
+    <li><packageId>rim.job.world</packageId><displayName>RimJobWorld</displayName></li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>rim.job.world</li>
+    <li>chezhou.seric.rimworld</li>
+    <li>eagleowl.sd.core</li>
+    <li>eagleowl.sd.exposure</li>
+  </loadAfter>
+</ModMetaData>

@@ -1,0 +1,54 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- 仅 1.7 的 CoreCLR/.NET10：Seric 与羞耻与欲望 0.9.2 均声明 1.7 且本机 DLL 为 net10，不伪造 1.6 支持。 -->
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <DebugType>none</DebugType>
+    <Optimize>true</Optimize>
+    <AssemblyName>GNH.SericSDHandCompat</AssemblyName>
+    <RootNamespace>GNH.SericSDHandCompat</RootNamespace>
+    <SpecificVersion>false</SpecificVersion>
+    <NoWarn>CS1701;CS1702;MSB3277</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>D:\steam\steamapps\common\RimWorld\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+      <SpecificVersion>false</SpecificVersion>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>E:\TAML\modfix\GNH-LocalFixes\引用\0Harmony.dll</HintPath>
+      <Private>false</Private>
+      <SpecificVersion>false</SpecificVersion>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>E:\TAML\modfix\GNH-LocalFixes\引用\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+      <SpecificVersion>false</SpecificVersion>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>E:\TAML\modfix\GNH-LocalFixes\引用\UnityEngine.dll</HintPath>
+      <Private>false</Private>
+      <SpecificVersion>false</SpecificVersion>
+    </Reference>
+    <Reference Include="RJW">
+      <HintPath>E:\TAML\modfix\GNH-LocalFixes\引用\RJW.dll</HintPath>
+      <Private>false</Private>
+      <SpecificVersion>false</SpecificVersion>
+    </Reference>
+    <!-- 只读取羞耻与欲望公开的手部坐标表/设置/Hediff阈值，不修改对方程序集。 -->
+    <Reference Include="ShameAndDesire.Core">
+      <HintPath>D:\steam\steamapps\common\RimWorld\Mods\[OWL] 羞耻与欲望：核心\1.7\Assemblies\ShameAndDesire.Core.dll</HintPath>
+      <Private>false</Private>
+      <SpecificVersion>false</SpecificVersion>
+    </Reference>
+    <Reference Include="ShameAndDesire.Exposure">
+      <HintPath>D:\steam\steamapps\common\RimWorld\Mods\[OWL] 羞耻与欲望：暴露\1.7\Assemblies\ShameAndDesire.Exposure.dll</HintPath>
+      <Private>false</Private>
+      <SpecificVersion>false</SpecificVersion>
+    </Reference>
+  </ItemGroup>
+</Project>
